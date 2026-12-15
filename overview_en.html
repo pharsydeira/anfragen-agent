@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inquiry overview</title>
+<style>
+:root{color-scheme:light;--bg:#f6f7f9;--flaeche:#fff;--rand:#e6e8ec;--text:#111827;--leise:#667085;--akzent:#4f5fd5;--weich:#f1f3f9;
+--hoch:#b42318;--hoch-bg:#fee4e2;--mittel:#93540a;--mittel-bg:#fef0c7;--niedrig:#067647;--niedrig-bg:#dcfae6}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d0f14;--flaeche:#161a22;--rand:#272d39;--text:#eef0f4;--leise:#98a2b3;--akzent:#8b98f0;--weich:#1e2430;
+--hoch:#fda29b;--hoch-bg:#4c1d1b;--mittel:#fec84b;--mittel-bg:#42300b;--niedrig:#75e0a7;--niedrig-bg:#0c3526}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;transition:background .2s,color .2s}
+main{max-width:1180px;margin:auto;padding:56px 24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:36px}
+h1{margin:0;font-size:30px;letter-spacing:-.02em;line-height:1.2}
+.sub{margin:6px 0 0;color:var(--leise)}
+button{font:inherit;cursor:pointer;color:var(--text);background:var(--flaeche);border:1px solid var(--rand);border-radius:99px;padding:7px 16px;font-size:14px}
+button:hover{border-color:var(--akzent)}
+.kpis{display:grid;grid-template-columns:1fr 1fr 2fr;gap:18px;margin-bottom:36px}
+.kpi{background:var(--flaeche);border:1px solid var(--rand);border-radius:18px;padding:22px 24px}
+.kpi small{display:block;color:var(--leise);font-size:13px}
+.kpi b{display:block;font-size:42px;line-height:1.2;margin-top:8px;letter-spacing:-.02em}
+.kpi.alarm b{color:var(--hoch)}
+.kats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.kats span{background:var(--weich);border-radius:10px;padding:6px 11px;font-size:13px}
+.filter{display:grid;gap:10px;margin-bottom:24px}
+.zeile{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.zeile label{width:88px;color:var(--leise);font-size:13px}
+.chip[aria-pressed=true]{background:var(--akzent);border-color:var(--akzent);color:var(--bg)}
+.treffer{color:var(--leise);font-size:13px;margin:0 0 14px}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:18px;align-items:start}
+.karte{background:var(--flaeche);border:1px solid var(--rand);border-radius:18px;padding:22px 24px;transition:border-color .2s}
+.karte:hover{border-color:var(--akzent)}
+.karte[hidden]{display:none}
+.hoch{--p:var(--hoch);--p-bg:var(--hoch-bg)}.mittel{--p:var(--mittel);--p-bg:var(--mittel-bg)}.niedrig{--p:var(--niedrig);--p-bg:var(--niedrig-bg)}
+.meta{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--leise)}
+.badge{background:var(--p-bg);color:var(--p);border-radius:99px;padding:3px 11px;font-weight:600;text-transform:capitalize}
+.rechts{margin-left:auto}
+.karte h2{font-size:18px;line-height:1.35;margin:16px 0 4px;letter-spacing:-.01em}
+.von{margin:0;font-size:13px;color:var(--leise);overflow-wrap:anywhere}
+.nachricht{margin:16px 0}
+.grund{margin:0 0 16px;font-size:14px;color:var(--leise)}
+.grund strong{color:var(--text);font-weight:600;margin-right:4px}
+details{border-top:1px solid var(--rand);padding-top:14px}
+summary{cursor:pointer;color:var(--akzent);font-weight:600;font-size:14px}
+.entwurf{white-space:pre-wrap;margin-top:12px;padding:16px;background:var(--weich);border-radius:12px;font-size:15px}
+footer{color:var(--leise);font-size:13px;text-align:center;margin-top:48px}
+@media(max-width:760px){main{padding:32px 16px}.kpis{grid-template-columns:1fr 1fr}.kpi.breit{grid-column:1/-1}header{align-items:flex-start}.zeile label{width:100%}}
+</style></head><body><main>
+<header><div><h1>Inquiry overview</h1><p class="sub">Customer inquiries, categorized and sorted by priority</p></div>
+<button id="theme">Dark</button></header>
+<section class="kpis">
+<div class="kpi"><small>Total inquiries</small><b>15</b></div>
+<div class="kpi alarm"><small>High priority</small><b>5</b></div>
+<div class="kpi breit"><small>Categories</small><div class="kats"><span>Appointment <strong>3</strong></span><span>Complaint <strong>3</strong></span><span>Emergency <strong>1</strong></span><span>Invoice <strong>3</strong></span><span>Quote <strong>5</strong></span></div></div>
+</section>
+<div class="filter">
+<div class="zeile"><label>Category</label><button class="chip" data-gruppe="kategorie" data-wert="" aria-pressed="true">All</button><button class="chip" data-gruppe="kategorie" data-wert="Termin" aria-pressed="false">Appointment</button><button class="chip" data-gruppe="kategorie" data-wert="Reklamation" aria-pressed="false">Complaint</button><button class="chip" data-gruppe="kategorie" data-wert="Notfall" aria-pressed="false">Emergency</button><button class="chip" data-gruppe="kategorie" data-wert="Rechnung" aria-pressed="false">Invoice</button><button class="chip" data-gruppe="kategorie" data-wert="Angebot" aria-pressed="false">Quote</button></div>
+<div class="zeile"><label>Priority</label><button class="chip" data-gruppe="prioritaet" data-wert="" aria-pressed="true">All</button><button class="chip" data-gruppe="prioritaet" data-wert="hoch" aria-pressed="false">High</button><button class="chip" data-gruppe="prioritaet" data-wert="mittel" aria-pressed="false">Medium</button><button class="chip" data-gruppe="prioritaet" data-wert="niedrig" aria-pressed="false">Low</button></div>
+</div>
+<p class="treffer" id="treffer" aria-live="polite"></p>
+<div class="raster"><article class="karte hoch" data-prioritaet="hoch" data-kategorie="Reklamation">
+<div class="meta"><span class="badge">high</span><span>Complaint</span><span class="rechts">2026-12-02 · #3</span></div>
+<h2>Paint already peeling</h2>
+<p class="von">Sarah Donnelly · s.donnelly@example.org</p>
+<p class="nachricht">To whom it may concern, you painted our bathroom in September and the paint on the ceiling is already peeling off in large patches. I expect this to be put right.</p>
+<p class="grund"><strong>Assessment</strong> Large defect shortly after the work, with a demand for rectification.</p>
+<details><summary>Draft reply</summary><div class="entwurf">Dear Sarah,
+we&#x27;re sorry you&#x27;re having trouble with your bathroom ceiling. We&#x27;d like to see it in person and find out what has caused this. Could you send us some photos beforehand? We would suggest [proposed date] for a visit.
+Kind regards,
+Brightside Painting &amp; Decorating</div></details>
+</article><article class="karte hoch" data-prioritaet="hoch" data-kategorie="Reklamation">
+<div class="meta"><span class="badge">high</span><span>Complaint</span><span class="rechts">2026-12-08 · #8</span></div>
+<h2>Damaged floor</h2>
+<p class="von">Rachel Simmons · r.simmons@example.com</p>
+<p class="nachricht">Your team didn&#x27;t cover up properly while painting. We now have paint spots on our oak floor and a deep scratch from the ladder. I can send photos. Who is going to pay for this?</p>
+<p class="grund"><strong>Assessment</strong> Possible property damage with an open liability question.</p>
+<details><summary>Draft reply</summary><div class="entwurf">Dear Rachel,
+we&#x27;re sorry to hear about your floor. Please do send us the photos. We&#x27;ll go through what happened with our team, would like to see the floor in person, and will look into the question of costs, with our insurer if necessary. You&#x27;ll hear from us by [date].
+Kind regards,
+Brightside Painting &amp; Decorating</div></details>
+</article><article class="karte hoch" data-prioritaet="hoch" data-kategorie="Termin">
+<div class="meta"><span class="badge">high</span><span>Appointment</span><span class="rechts">2026-12-11 · #11</span></div>
+<h2>Painting while we&#x27;re closed</h2>
+<p class="von">Little Acorns Nursery · manager@little-acorns.example</p>
+<p class="nachricht">Our nursery is closed from 28 to 31 December. Would you be able to paint two classrooms with low-VOC paint during that time?</p>
+<p class="grund"><strong>Assessment</strong> Tight window from 28 to 31 December requires planning now.</p>
+<details><summary>Draft reply</summary><div class="entwurf">Hello,
+thank you for getting in touch. We&#x27;ll check straight away whether we can paint both classrooms with low-VOC paint while you&#x27;re closed, including time for drying and airing. Could you tell us the room sizes and from when we would have access? We&#x27;ll get back to you by [date].
+Kind regards,
+Brightside Painting &amp; Decorating</div></details>
+</article><article class="karte hoch" data-prioritaet="hoch" data-kategorie="Reklamation">
+<div class="meta"><span class="badge">high</span><span>Complaint</span><span class="rechts">2026-12-13 · #13</span></div>
+<h2>Wrong colour</h2>
+<p class="von">Laura Fielding · l.fielding@example.net</p>
+<p class="nachricht">We ordered sage green for the kitchen and what&#x27;s on the walls is a much darker green. This really isn&#x27;t acceptable. How are we going to fix this?</p>
+<p class="grund"><strong>Assessment</strong> Clearly upset customer and a possible execution error.</p>
+<details><summary>Draft reply</summary><div class="entwurf">Dear Laura,
+we completely understand how disappointing it is if the colour in your kitchen isn&#x27;t what you were expecting. We&#x27;ll check the order documents and would like to look at the result together with you. Would [proposed date] suit you? We can then discuss the right way to resolve it.
+Kind regards,
+Brightside Painting &amp; Decorating</div></details>
+</article><article class="karte hoch" data-prioritaet="hoch" data-kategorie="Notfall">
+<div class="meta"><span class="badge">high</span><span>Emergency</span><span class="rechts">2026-12-15 · #15</span></div>
+<h2>URGENT: water damage</h2>
+<p class="von">Hannah Brooks · h.brooks@example.com</p>
+<p class="nachricht">A pipe burst last night. The ceiling and a wall in our shop are covered in water stains and it smells musty. Our Christmas sale is this Saturday, 19 December. Can you send someone immediately?</p>
+<p class="grund"><strong>Assessment</strong> Acute water damage and a sale on 19 December.</p>
+<details><summary>Draft reply</summary><div class="entwurf">Dear Hannah,
+we&#x27;re very sorry to hear this. Please make sure the water is turned off, have the electrics checked before using them in the affected areas, and notify your insurer. Painting will only be possible once the ceiling and wall are dry, so you may need a drying company first. We&#x27;d like to call you to assess the situation, so please send us your phone number. [check availability before 19 December]
+Kind regards,
+Brightside Painting &amp; Decorating</div></details>
+</article><article class="karte mittel" data-prioritaet="mittel" data-kategorie="Termin">
+<div class="meta"><span class="badge">medium</span><span>Appointment</span><span class="rechts">2026-12-01 · #2</span></div>
+<h2>Site visit next week</h2>
+<p class="von">James Whitfield · j.whitfield@example.net</p>
+<p class="nachricht">Hi, could someone come round next Tuesday or Thursday after 4pm to look at two kids&#x27; bedrooms?</p>
+<p class="grund"><strong>Assessment</strong> Specific request for a visit in the coming days.</p>
+<details><summary>Draft reply</summary><div class="entwurf">Hi James,
+thanks for your message. We&#x27;d be glad to take a look at both bedrooms and will check whether [day and time] is free on our side. Could you send us your address?
+Kind regards,
+Brightside Painting &amp; Decorating</div></details>
+</article><article class="karte mittel" data-prioritaet="mittel" data-kategorie="Rechnung">
+<div class="meta"><span class="badge">medium</span><span>Invoice</span><span class="rechts">2026-12-03 · #4</span></div>
+<h2>Question about invoice 2026-118</h2>
+<p class="von">Daniel Okafor · d.okafor@example.com</p>
+<p class="nachricht">Hi, invoice 2026-118 lists 14 hours of labour but the quote said 10. Can you explain the difference?</p>
+<p class="grund"><strong>Assessment</strong> Discrepancy between quote and invoice needs clarifying.</p>
+<details><summary>Draft reply</summary><div class="entwurf">Hi Daniel,
+thank you for raising this. We&#x27;ll check the timesheets for invoice 2026-118 against the quote and explain the difference by [date]. If we have made a mistake, we&#x27;ll send you a corrected invoice.
+Kind regards,
+Brightside Painting &amp; Decorating</div></details>
+</article><article class="karte mittel" data-prioritaet="mittel" data-kategorie="Termin">
+<div class="meta"><span class="badge">medium</span><span>Appointment</span><span class="rechts">2026-12-05 · #6</span></div>
+<h2>Need to reschedule</h2>
+<p class="von">Tom Ashworth · tom.ashworth@example.org</p>
+<p class="nachricht">Unfortunately I&#x27;ll be away for work on 17 December. Could we move our appointment for the hallway to January?</p>
+<p class="grund"><strong>Assessment</strong> Existing appointment on 17 December has to be rescheduled.</p>
+<details><summary>Draft reply</summary><div class="entwurf">Hi Tom,
+thanks for letting us know in good time. We&#x27;d be happy to move the hallway job to January. Would [proposed date] suit you?
+Kind regards,
+Brightside Painting &amp; Decorating</div></details>
+</article><article class="karte mittel" data-prioritaet="mittel" data-kategorie="Angebot">
+<div class="meta"><span class="badge">medium</span><span>Quote</span><span class="rechts">2026-12-07 · #7</span></div>
+<h2>Framework agreement for stairwells</h2>
+<p class="von">Harbourside Property Management · office@harbourside-pm.example</p>
+<p class="nachricht">We manage six apartment buildings and want all stairwells redecorated in 2027. Do you offer framework agreements? We&#x27;d like to set up a meeting in January.</p>
+<p class="grund"><strong>Assessment</strong> High order potential across six buildings.</p>
+<details><summary>Draft reply</summary><div class="entwurf">Dear Harbourside team,
+thank you for your interest in working with us. We&#x27;d be glad to discuss the stairwells and a possible framework agreement in person. Would [proposed date in January] work for you? It would help to have the addresses and the number of floors per building beforehand.
+Kind regards,
+Brightside Painting &amp; Decorating</div></details>
+</article><article class="karte mittel" data-prioritaet="mittel" data-kategorie="Rechnung">
+<div class="meta"><span class="badge">medium</span><span>Invoice</span><span class="rechts">2026-12-12 · #12</span></div>
+<h2>Reminder despite payment</h2>
+<p class="von">George Mallory · g.mallory@example.com</p>
+<p class="nachricht">I received a payment reminder today, but I paid invoice 2026-109 by bank transfer on 28 November. Please look into this.</p>
+<p class="grund"><strong>Assessment</strong> Possible booking error with a risk of further reminders.</p>
+<details><summary>Draft reply</summary><div class="entwurf">Dear George,
+thank you for letting us know. We&#x27;ll check for your payment against invoice 2026-109 and come back to you as soon as we can. A copy of the transfer confirmation would help us resolve this faster. If your payment and our reminder crossed, please accept our apologies.
+Kind regards,
+Brightside Painting &amp; Decorating</div></details>
+</article><article class="karte mittel" data-prioritaet="mittel" data-kategorie="Angebot">
+<div class="meta"><span class="badge">medium</span><span>Quote</span><span class="rechts">2026-12-14 · #14</span></div>
+<h2>Office repaint</h2>
+<p class="von">Nathan Price · n.price@example.org</p>
+<p class="nachricht">Good afternoon, we&#x27;re moving into new offices in March (about 240 sq m of wall space) and would need a quote including weekend work.</p>
+<p class="grund"><strong>Assessment</strong> Larger job with a fixed time frame in March.</p>
+<details><summary>Draft reply</summary><div class="entwurf">Dear Nathan,
+thank you for your enquiry about your new offices. We&#x27;d be happy to prepare a quote and will check whether we can do the work at weekends. When could we view the space, and do you already have a fixed moving date?
+Kind regards,
+Brightside Painting &amp; Decorating</div></details>
+</article><article class="karte niedrig" data-prioritaet="niedrig" data-kategorie="Angebot">
+<div class="meta"><span class="badge">low</span><span>Quote</span><span class="rechts">2026-11-30 · #1</span></div>
+<h2>Quote for living room</h2>
+<p class="von">Emily Carter · emily.carter@example.com</p>
+<p class="nachricht">Hello, we&#x27;d like our living room painted white (about 30 sq m, 2.5 m ceilings). Could you give us a quote?</p>
+<p class="grund"><strong>Assessment</strong> Standard request with no time pressure.</p>
+<details><summary>Draft reply</summary><div class="entwurf">Dear Emily,
+thank you for getting in touch. We&#x27;d be happy to put together a quote for your living room. Could you let us know whether the ceiling should be painted too, and send us a few photos? Alternatively, we can come and have a look: [proposed date].
+Kind regards,
+Brightside Painting &amp; Decorating</div></details>
+</article><article class="karte niedrig" data-prioritaet="niedrig" data-kategorie="Angebot">
+<div class="meta"><span class="badge">low</span><span>Quote</span><span class="rechts">2026-12-04 · #5</span></div>
+<h2>Exterior painting in spring</h2>
+<p class="von">Priya Raman · priya.raman@example.net</p>
+<p class="nachricht">Good morning, we&#x27;re thinking of having the outside of our house painted in April or May (around 180 sq m). What would that roughly cost? No rush at all.</p>
+<p class="grund"><strong>Assessment</strong> Long-term planning, explicitly not urgent.</p>
+<details><summary>Draft reply</summary><div class="entwurf">Dear Priya,
+thank you for thinking of us for your exterior painting. To give you a reliable estimate we would need to see the surfaces and check whether scaffolding is required. We&#x27;d be happy to arrange a visit: [proposed date].
+Kind regards,
+Brightside Painting &amp; Decorating</div></details>
+</article><article class="karte niedrig" data-prioritaet="niedrig" data-kategorie="Rechnung">
+<div class="meta"><span class="badge">low</span><span>Invoice</span><span class="rechts">2026-12-09 · #9</span></div>
+<h2>Itemised invoice</h2>
+<p class="von">Oliver Bennett · o.bennett@example.net</p>
+<p class="nachricht">Could you send me a version of invoice 2026-102 with labour and materials shown separately? I need it for my records.</p>
+<p class="grund"><strong>Assessment</strong> Routine document request without a deadline.</p>
+<details><summary>Draft reply</summary><div class="entwurf">Hi Oliver,
+of course. We&#x27;ll send you invoice 2026-102 with labour and materials itemised separately by [date].
+Kind regards,
+Brightside Painting &amp; Decorating</div></details>
+</article><article class="karte niedrig" data-prioritaet="niedrig" data-kategorie="Angebot">
+<div class="meta"><span class="badge">low</span><span>Quote</span><span class="rechts">2026-12-10 · #10</span></div>
+<h2>Wallpapering a bedroom wall</h2>
+<p class="von">Grace Holloway · grace.holloway@example.org</p>
+<p class="nachricht">Hello! Do you do wallpapering as well? We&#x27;d like one wall done (4.5 m wide) and already have the paper.</p>
+<p class="grund"><strong>Assessment</strong> Small job with no time pressure.</p>
+<details><summary>Draft reply</summary><div class="entwurf">Hi Grace,
+thank you for your enquiry. [Please confirm whether wallpapering is offered.] To prepare a quote we would need the height of the wall, a photo of it and the pattern repeat of your wallpaper.
+Kind regards,
+Brightside Painting &amp; Decorating</div></details>
+</article></div>
+<footer>Demo with fictitious data. Review draft replies before sending.</footer>
+</main>
+<script>
+const wurzel = document.documentElement, knopf = document.getElementById('theme');
+function thema(t) { wurzel.dataset.theme = t; knopf.textContent = t === 'dark' ? 'Light' : 'Dark'; }
+thema(location.hash === '#dark' ? 'dark' : 'light');
+knopf.onclick = () => thema(wurzel.dataset.theme === 'dark' ? 'light' : 'dark');
+const wahl = {kategorie: '', prioritaet: ''}, karten = [...document.querySelectorAll('.karte')];
+function filtern() {
+  let n = 0;
+  for (const k of karten) {
+    k.hidden = Object.entries(wahl).some(([g, w]) => w && k.dataset[g] !== w);
+    n += !k.hidden;
+  }
+  document.getElementById('treffer').textContent = n ? n + ' of ' + karten.length + ' inquiries' : 'No inquiries match these filters';
+}
+for (const c of document.querySelectorAll('.chip')) c.onclick = () => {
+  wahl[c.dataset.gruppe] = c.dataset.wert;
+  for (const o of document.querySelectorAll('.chip[data-gruppe=' + c.dataset.gruppe + ']')) o.setAttribute('aria-pressed', o === c);
+  filtern();
+};
+filtern();
+</script></body></html>

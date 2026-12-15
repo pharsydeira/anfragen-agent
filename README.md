@@ -1,23 +1,25 @@
+English | [Deutsch](README.de.md)
+
 # anfragen-agent
 
-Ein [Claude-Code](https://claude.com/claude-code)-Skill, der Kundenanfragen sortiert, priorisiert und Antworten vorformuliert. Als Beispiel dient der **frei erfundene** Malerbetrieb „Farbenfroh“. Alle Namen, E-Mail-Adressen und Anfragen sind fiktiv.
+A [Claude Code](https://claude.com/claude-code) skill that sorts and prioritizes customer inquiries and drafts replies ("Anfragen" is German for "inquiries"). It comes with two demo datasets from **fictitious** painting companies: "Farbenfroh" (German) and "Brightside Painting & Decorating" (English). All names, email addresses and inquiries are made up.
 
-## Was er macht
+## What it does
 
-Für jede Anfrage aus `anfragen.csv` bestimmt der Skill:
+For each inquiry the skill determines:
 
-- **Kategorie**: Angebot, Termin, Reklamation, Rechnung oder Notfall
-- **Priorität**: hoch, mittel oder niedrig, mit kurzer Begründung
-- **Antwortentwurf**: freundlich und professionell, mit Platzhaltern für alles, was ein Mensch entscheiden muss
+- **Category**: quote, appointment, complaint, invoice or emergency
+- **Priority**: high, medium or low, with a short reason
+- **Draft reply**: friendly and professional, in the language of the inquiry, with placeholders for anything a human has to decide
 
-Das Ergebnis landet in `ergebnisse.csv` und in `uebersicht.html`, einer Übersicht für den Browser.
+The result is written to a CSV file and an HTML overview for the browser. Category and priority are stored with their German values in the CSV; the English overview translates them.
 
-## Voraussetzungen
+## Requirements
 
 - Claude Code
-- Python 3.10 oder neuer (keine zusätzlichen Pakete)
+- Python 3.10 or newer (no additional packages)
 
-## Benutzung
+## Usage
 
 ```sh
 git clone https://github.com/pharsydeira/anfragen-agent.git
@@ -25,28 +27,33 @@ cd anfragen-agent
 claude
 ```
 
-Dann in Claude Code `/anfragen-bearbeiten` eingeben. `uebersicht.html` lässt sich anschließend per Doppelklick öffnen.
+Then, in Claude Code, type `/anfragen-bearbeiten en` for the English dataset or `/anfragen-bearbeiten` for the German one. Afterwards, open `overview_en.html` or `uebersicht.html` with a double-click.
 
-Nur die HTML aus einer vorhandenen `ergebnisse.csv` neu erzeugen:
+To only regenerate the HTML from an existing results file:
 
 ```sh
+# English
+python .claude/skills/anfragen-bearbeiten/scripts/uebersicht.py --en
+
+# German
 python .claude/skills/anfragen-bearbeiten/scripts/uebersicht.py
 ```
 
-## Aufbau
+## Files
 
-| Datei | Inhalt |
-| --- | --- |
-| `anfragen.csv` | 15 Beispielanfragen |
-| `ergebnisse.csv` | Bewertungen und Antwortentwürfe |
-| `uebersicht.html` | Übersicht für den Browser |
-| `.claude/skills/anfragen-bearbeiten/` | Skill und HTML-Skript |
+| | English | German |
+| --- | --- | --- |
+| 15 sample inquiries | `inquiries_en.csv` | `anfragen.csv` |
+| Assessments and draft replies | `results_en.csv` | `ergebnisse.csv` |
+| Overview for the browser | `overview_en.html` | `uebersicht.html` |
 
-## Hinweise
+The skill and the HTML script live in `.claude/skills/anfragen-bearbeiten/`.
 
-- Es wird nichts versendet. Entwürfe vor dem Versand immer prüfen.
-- Bei echten Kundendaten den Datenschutz (DSGVO) beachten und die Daten **nicht** in ein öffentliches Repository committen.
+## Notes
 
-## Lizenz
+- Nothing is sent. Always review drafts before sending them.
+- With real customer data, observe data protection law (GDPR) and do **not** commit the data to a public repository.
+
+## License
 
 [MIT](LICENSE)

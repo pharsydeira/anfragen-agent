@@ -1,4 +1,7 @@
-"""Prüft ergebnisse.csv und erzeugt daraus uebersicht.html (nur Standardbibliothek)."""
+"""Prüft ergebnisse.csv und erzeugt daraus uebersicht.html (nur Standardbibliothek).
+
+Mit --en: inquiries_en.csv und results_en.csv prüfen und overview_en.html erzeugen.
+"""
 import csv
 import sys
 from collections import Counter
@@ -7,18 +10,56 @@ from html import escape
 KATEGORIEN = {"Angebot", "Termin", "Reklamation", "Rechnung", "Notfall"}
 PRIOS = ["hoch", "mittel", "niedrig"]
 
+EN = sys.argv[1:] == ["--en"]
+if sys.argv[1:] and not EN:
+    sys.exit("Aufruf: uebersicht.py [--en]")
+ANFRAGEN, ERGEBNISSE, AUSGABE = (
+    ("inquiries_en.csv", "results_en.csv", "overview_en.html") if EN
+    else ("anfragen.csv", "ergebnisse.csv", "uebersicht.html")
+)
+
+# Anzeige in der englischen Übersicht. Die Werte in der CSV bleiben deutsch.
+ANZEIGE = {
+    "Angebot": "Quote", "Termin": "Appointment", "Reklamation": "Complaint",
+    "Rechnung": "Invoice", "Notfall": "Emergency",
+    "hoch": "high", "mittel": "medium", "niedrig": "low",
+} if EN else {}
+
+
+def zeige(wert):
+    return ANZEIGE.get(wert, wert)
+
+
+# Feste Texte der Vorlage: deutsch -> englisch.
+TEXTE_EN = [
+    ('lang="de"', 'lang="en"'),
+    ("<title>Anfragenübersicht</title>", "<title>Inquiry overview</title>"),
+    ("<h1>Anfragenübersicht</h1>", "<h1>Inquiry overview</h1>"),
+    ("Kundenanfragen, kategorisiert und nach Priorität sortiert", "Customer inquiries, categorized and sorted by priority"),
+    (">Dunkel<", ">Dark<"),
+    ("'Hell' : 'Dunkel'", "'Light' : 'Dark'"),
+    ("Anfragen gesamt", "Total inquiries"),
+    ("Davon hohe Priorität", "High priority"),
+    ("<small>Kategorien</small>", "<small>Categories</small>"),
+    ("<label>Kategorie</label>", "<label>Category</label>"),
+    ("<label>Priorität</label>", "<label>Priority</label>"),
+    ("Demo mit frei erfundenen Daten. Antwortentwürfe vor dem Versand prüfen.", "Demo with fictitious data. Review draft replies before sending."),
+    ("' von ' + karten.length + ' Anfragen'", "' of ' + karten.length + ' inquiries'"),
+    ("'Keine Anfragen für diese Filter'", "'No inquiries match these filters'"),
+]
+
 
 def lesen(pfad):
     with open(pfad, encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
 
 
-anfragen = {a["id"]: a for a in lesen("anfragen.csv")}
-zeilen = lesen("ergebnisse.csv")
+anfragen = {a["id"]: a for a in lesen(ANFRAGEN)}
+zeilen = lesen(ERGEBNISSE)
 
 fehler = []
 if sorted(z["id"] for z in zeilen) != sorted(anfragen):
-    fehler.append("IDs in ergebnisse.csv und anfragen.csv stimmen nicht überein")
+    fehler.append(f"IDs in {ERGEBNISSE} und {ANFRAGEN} stimmen nicht überein")
 for z in zeilen:
     if z["kategorie"] not in KATEGORIEN:
         fehler.append(f"ID {z['id']}: ungültige Kategorie {z['kategorie']!r}")
@@ -36,9 +77,9 @@ kat_anzahl = Counter(z["kategorie"] for z in zeilen)
 
 
 def chips(gruppe, werte):
-    teile = [f'<button class="chip" data-gruppe="{gruppe}" data-wert="" aria-pressed="true">Alle</button>']
+    teile = [f'<button class="chip" data-gruppe="{gruppe}" data-wert="" aria-pressed="true">{"All" if EN else "Alle"}</button>']
     teile += [
-        f'<button class="chip" data-gruppe="{gruppe}" data-wert="{w}" aria-pressed="false">{w.capitalize()}</button>'
+        f'<button class="chip" data-gruppe="{gruppe}" data-wert="{w}" aria-pressed="false">{zeige(w).capitalize()}</button>'
         for w in werte
     ]
     return "".join(teile)
@@ -46,12 +87,12 @@ def chips(gruppe, werte):
 
 karten = "".join(
     f"""<article class="karte {z['prioritaet']}" data-prioritaet="{z['prioritaet']}" data-kategorie="{z['kategorie']}">
-<div class="meta"><span class="badge">{z['prioritaet']}</span><span>{z['kategorie']}</span><span class="rechts">{escape(z['datum'])} · #{escape(z['id'])}</span></div>
+<div class="meta"><span class="badge">{zeige(z['prioritaet'])}</span><span>{zeige(z['kategorie'])}</span><span class="rechts">{escape(z['datum'])} · #{escape(z['id'])}</span></div>
 <h2>{escape(z['betreff'])}</h2>
 <p class="von">{escape(z['name'])} · {escape(z['email'])}</p>
 <p class="nachricht">{escape(anfragen[z['id']]['nachricht'])}</p>
-<p class="grund"><strong>Einschätzung</strong> {escape(z['begruendung'])}</p>
-<details><summary>Antwortentwurf</summary><div class="entwurf">{escape(z['antwortentwurf'])}</div></details>
+<p class="grund"><strong>{"Assessment" if EN else "Einschätzung"}</strong> {escape(z['begruendung'])}</p>
+<details><summary>{"Draft reply" if EN else "Antwortentwurf"}</summary><div class="entwurf">{escape(z['antwortentwurf'])}</div></details>
 </article>"""
     for z in zeilen
 )
@@ -142,19 +183,23 @@ filtern();
 </script></body></html>
 """
 
-kats = sorted(kat_anzahl)
+kats = sorted(kat_anzahl, key=zeige)
 werte = {
     "__GESAMT__": str(len(zeilen)),
     "__HOCH__": str(anzahl["hoch"]),
-    "__KATS__": "".join(f"<span>{k} <strong>{kat_anzahl[k]}</strong></span>" for k in kats),
+    "__KATS__": "".join(f"<span>{zeige(k)} <strong>{kat_anzahl[k]}</strong></span>" for k in kats),
     "__F_KAT__": chips("kategorie", kats),
     "__F_PRIO__": chips("prioritaet", PRIOS),
 }
 seite = vorlage
+if EN:
+    for deutsch, englisch in TEXTE_EN:
+        assert deutsch in seite, deutsch
+        seite = seite.replace(deutsch, englisch)
 for marke, wert in werte.items():
     seite = seite.replace(marke, wert)
 seite = seite.replace("__KARTEN__", karten)
 
-with open("uebersicht.html", "w", encoding="utf-8") as f:
+with open(AUSGABE, "w", encoding="utf-8") as f:
     f.write(seite)
-print(f"uebersicht.html erstellt: {len(zeilen)} Anfragen, " + ", ".join(f"{anzahl[p]} {p}" for p in PRIOS))
+print(f"{AUSGABE} erstellt: {len(zeilen)} Anfragen, " + ", ".join(f"{anzahl[p]} {p}" for p in PRIOS))
