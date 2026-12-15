@@ -1,0 +1,61 @@
+id,datum,name,email,betreff,kategorie,prioritaet,begruendung,antwortentwurf
+1,2026-11-30,Sabine Reuter,sabine.reuter@example.com,Angebot Wohnzimmer streichen,Angebot,niedrig,Standardanfrage ohne Zeitdruck.,"Guten Tag Frau Reuter,
+vielen Dank für Ihre Anfrage. Gern erstellen wir Ihnen ein Angebot für Ihr Wohnzimmer. Könnten Sie uns mitteilen, ob die Decke mitgestrichen werden soll, und uns ein paar Fotos schicken? Alternativ kommen wir zur Besichtigung: [Terminvorschlag].
+Freundliche Grüße
+Ihr Malerbetrieb Farbenfroh"
+2,2026-12-01,Jonas Feldkamp,j.feldkamp@example.net,Termin zur Besichtigung,Termin,mittel,Konkreter Terminwunsch für die nächsten Tage.,"Hallo Herr Feldkamp,
+danke für Ihre Nachricht. Wir sehen uns die beiden Kinderzimmer gern an und prüfen, ob [Tag und Uhrzeit] bei uns frei ist. Bitte schicken Sie uns noch Ihre Adresse.
+Freundliche Grüße
+Ihr Malerbetrieb Farbenfroh"
+3,2026-12-02,Melanie Brosch,m.brosch@example.org,Farbe blättert ab,Reklamation,hoch,Großflächiger Mangel kurz nach Ausführung und Forderung nach Nachbesserung.,"Sehr geehrte Frau Brosch,
+es tut uns leid, dass Sie mit der Decke in Ihrem Bad Ärger haben. Wir möchten uns das vor Ort ansehen und die Ursache klären. Könnten Sie uns vorab Fotos schicken? Als Termin schlagen wir [Terminvorschlag] vor.
+Freundliche Grüße
+Ihr Malerbetrieb Farbenfroh"
+4,2026-12-03,Thomas Ehrling,t.ehrling@example.com,Frage zu Rechnung 2026-0412,Rechnung,mittel,Abweichung zwischen Angebot und Rechnung muss geklärt werden.,"Guten Tag Herr Ehrling,
+vielen Dank für Ihren Hinweis zur Rechnung 2026-0412. Wir gleichen die Stundenzettel mit dem Angebot ab und erläutern Ihnen die Differenz bis [Datum]. Sollte uns ein Fehler unterlaufen sein, erhalten Sie eine korrigierte Rechnung.
+Freundliche Grüße
+Ihr Malerbetrieb Farbenfroh"
+5,2026-12-04,Aylin Sarıkaya,aylin.sarikaya@example.net,Fassade im Frühjahr,Angebot,niedrig,Langfristige Planung und ausdrücklich nicht eilig.,"Guten Tag Frau Sarıkaya,
+vielen Dank für Ihr Interesse an einem Fassadenanstrich. Für eine seriöse Kosteneinschätzung müssen wir Untergrund und Gerüstbedarf beurteilen. Gern vereinbaren wir eine Besichtigung: [Terminvorschlag].
+Freundliche Grüße
+Ihr Malerbetrieb Farbenfroh"
+6,2026-12-05,Peter Waldner,peter.waldner@example.org,Termin verschieben,Termin,mittel,Bestehender Termin am 17.12. muss umgeplant werden.,"Guten Tag Herr Waldner,
+danke, dass Sie uns rechtzeitig Bescheid geben. Wir verschieben die Arbeiten im Flur gern in den Januar. Würde Ihnen [Terminvorschlag] passen?
+Freundliche Grüße
+Ihr Malerbetrieb Farbenfroh"
+7,2026-12-07,Hausverwaltung Lindqvist,info@hv-lindqvist.example,Rahmenangebot Treppenhäuser,Angebot,mittel,Großes Auftragspotenzial mit sechs Häusern.,"Sehr geehrte Damen und Herren,
+vielen Dank für Ihr Interesse an einer Zusammenarbeit. Gern besprechen wir die Renovierung Ihrer Treppenhäuser und die Möglichkeit eines Rahmenvertrags persönlich. Würde Ihnen [Terminvorschlag im Januar] passen? Hilfreich wären vorab die Adressen und die Zahl der Etagen je Haus.
+Freundliche Grüße
+Ihr Malerbetrieb Farbenfroh"
+8,2026-12-08,Claudia Niemeyer,c.niemeyer@example.com,Parkett beschädigt,Reklamation,hoch,Möglicher Sachschaden mit offener Haftungsfrage.,"Sehr geehrte Frau Niemeyer,
+es tut uns leid, von den Schäden an Ihrem Parkett zu hören. Bitte schicken Sie uns die angebotenen Fotos. Wir klären den Hergang mit unserem Team, sehen uns den Boden gern vor Ort an und prüfen die Frage der Kostenübernahme, gegebenenfalls mit unserer Versicherung. Sie hören von uns bis [Datum].
+Freundliche Grüße
+Ihr Malerbetrieb Farbenfroh"
+9,2026-12-09,Markus Obholzer,m.obholzer@example.net,Rechnung für Steuererklärung,Rechnung,niedrig,Routinemäßige Dokumentenanfrage ohne Frist.,"Guten Tag Herr Obholzer,
+sehr gern. Sie erhalten die Rechnung 2026-0377 mit getrennt ausgewiesenen Lohn- und Materialkosten bis [Datum].
+Freundliche Grüße
+Ihr Malerbetrieb Farbenfroh"
+10,2026-12-10,Lena Vossberg,lena.vossberg@example.org,Tapezieren Schlafzimmer,Angebot,niedrig,Kleiner Auftrag ohne Zeitdruck.,"Hallo Frau Vossberg,
+vielen Dank für Ihre Anfrage. [Bitte bestätigen, ob Tapezierarbeiten angeboten werden.] Für ein Angebot bräuchten wir die Wandhöhe, ein Foto der Wand und die Angaben zum Rapport Ihrer Tapete.
+Freundliche Grüße
+Ihr Malerbetrieb Farbenfroh"
+11,2026-12-11,Kita Sonnenkiesel,leitung@kita-sonnenkiesel.example,Termin in den Schließtagen,Termin,hoch,Enges Zeitfenster vom 28. bis 31.12. erfordert sofortige Planung.,"Guten Tag,
+vielen Dank für Ihre Anfrage. Wir prüfen umgehend, ob wir die beiden Gruppenräume in Ihren Schließtagen mit emissionsarmer Farbe streichen können, einschließlich Trocknungs- und Lüftungszeit. Bitte nennen Sie uns die Raumgrößen und ab wann wir Zugang hätten. Sie erhalten unsere Rückmeldung bis [Datum].
+Freundliche Grüße
+Ihr Malerbetrieb Farbenfroh"
+12,2026-12-12,Dieter Kallweit,d.kallweit@example.com,Mahnung trotz Zahlung,Rechnung,mittel,Möglicher Buchungsfehler mit Risiko weiterer Mahnungen.,"Guten Tag Herr Kallweit,
+vielen Dank für Ihren Hinweis. Wir prüfen den Zahlungseingang zur Rechnung 2026-0398 und setzen uns umgehend mit Ihnen in Verbindung. Ein Überweisungsbeleg würde die Klärung beschleunigen. Falls sich Ihre Zahlung und unsere Erinnerung überschnitten haben, bitten wir um Entschuldigung.
+Freundliche Grüße
+Ihr Malerbetrieb Farbenfroh"
+13,2026-12-13,Nadine Ostermann,n.ostermann@example.net,Falscher Farbton,Reklamation,hoch,Deutlich verärgerte Kundin und mögliche Fehlausführung.,"Sehr geehrte Frau Ostermann,
+wir können gut verstehen, dass Sie enttäuscht sind, wenn der Farbton in Ihrer Küche nicht Ihrer Vorstellung entspricht. Wir prüfen die Auftragsunterlagen und möchten das Ergebnis gemeinsam mit Ihnen ansehen. Würde Ihnen [Terminvorschlag] passen? Danach besprechen wir die passende Lösung.
+Freundliche Grüße
+Ihr Malerbetrieb Farbenfroh"
+14,2026-12-14,Florian Brehmer,f.brehmer@example.org,Büro streichen,Angebot,mittel,Größerer Auftrag mit festem Zeitrahmen im März.,"Guten Tag Herr Brehmer,
+vielen Dank für Ihre Anfrage zu Ihren neuen Büroräumen. Gern erstellen wir ein Angebot und prüfen die Ausführung am Wochenende. Wann könnten wir die Räume besichtigen, und gibt es bereits ein festes Umzugsdatum?
+Freundliche Grüße
+Ihr Malerbetrieb Farbenfroh"
+15,2026-12-15,Carina Lohmeier,c.lohmeier@example.com,DRINGEND: Wasserschaden,Notfall,hoch,Akuter Wasserschaden und Verkaufstermin am 19.12.,"Sehr geehrte Frau Lohmeier,
+das tut uns sehr leid. Bitte stellen Sie sicher, dass das Wasser abgestellt ist, lassen Sie die Elektrik prüfen, bevor Sie sie in den nassen Bereichen nutzen, und informieren Sie Ihre Versicherung. Streichen ist erst möglich, wenn Decke und Wand trocken sind, deshalb ist womöglich zuerst eine Trocknungsfirma nötig. Wir rufen Sie zur Einschätzung zurück, bitte schicken Sie uns Ihre Telefonnummer. [Verfügbarkeit vor dem 19.12. prüfen]
+Freundliche Grüße
+Ihr Malerbetrieb Farbenfroh"
