@@ -32,49 +32,128 @@ if fehler:
 zeilen.sort(key=lambda z: (PRIOS.index(z["prioritaet"]), int(z["id"])))
 anzahl = Counter(z["prioritaet"] for z in zeilen)
 
-kacheln = "".join(
-    f'<div class="kachel {p}"><b>{anzahl[p]}</b>Priorität {p}</div>' for p in PRIOS
-)
+kat_anzahl = Counter(z["kategorie"] for z in zeilen)
+
+
+def chips(gruppe, werte):
+    teile = [f'<button class="chip" data-gruppe="{gruppe}" data-wert="" aria-pressed="true">Alle</button>']
+    teile += [
+        f'<button class="chip" data-gruppe="{gruppe}" data-wert="{w}" aria-pressed="false">{w.capitalize()}</button>'
+        for w in werte
+    ]
+    return "".join(teile)
+
+
 karten = "".join(
-    f"""<article class="{z['prioritaet']}">
-<p class="meta"><span class="badge">{z['prioritaet']}</span> {escape(z['kategorie'])} · {escape(z['datum'])} · #{escape(z['id'])}</p>
+    f"""<article class="karte {z['prioritaet']}" data-prioritaet="{z['prioritaet']}" data-kategorie="{z['kategorie']}">
+<div class="meta"><span class="badge">{z['prioritaet']}</span><span>{z['kategorie']}</span><span class="rechts">{escape(z['datum'])} · #{escape(z['id'])}</span></div>
 <h2>{escape(z['betreff'])}</h2>
 <p class="von">{escape(z['name'])} · {escape(z['email'])}</p>
-<blockquote>{escape(anfragen[z['id']]['nachricht'])}</blockquote>
-<p><strong>Begründung:</strong> {escape(z['begruendung'])}</p>
+<p class="nachricht">{escape(anfragen[z['id']]['nachricht'])}</p>
+<p class="grund"><strong>Einschätzung</strong> {escape(z['begruendung'])}</p>
 <details><summary>Antwortentwurf</summary><div class="entwurf">{escape(z['antwortentwurf'])}</div></details>
 </article>"""
     for z in zeilen
 )
 
-seite = f"""<!DOCTYPE html>
+vorlage = """<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anfragenübersicht</title>
 <style>
-body{{font:16px/1.55 system-ui,sans-serif;background:#f3f4f6;color:#1f2937;margin:0;padding:32px 16px}}
-main{{max-width:860px;margin:auto}}
-h1{{margin:0}} .sub{{color:#6b7280;margin:4px 0 24px}}
-.kacheln{{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}}
-.kachel{{flex:1;min-width:140px;background:#fff;border-radius:10px;padding:14px;border-top:4px solid var(--f)}}
-.kachel b{{display:block;font-size:28px}}
-.hoch{{--f:#c62828}} .mittel{{--f:#b45309}} .niedrig{{--f:#2e7d32}}
-article{{background:#fff;border-radius:10px;padding:16px 20px;margin-bottom:14px;border-left:5px solid var(--f)}}
-article h2{{font-size:18px;margin:6px 0 2px}}
-.meta,.von{{color:#6b7280;font-size:13px;margin:0}}
-.badge{{background:var(--f);color:#fff;border-radius:99px;padding:2px 10px;margin-right:6px}}
-blockquote{{margin:12px 0;padding:10px 14px;background:#f9fafb;border-radius:8px}}
-summary{{cursor:pointer;font-weight:600}}
-.entwurf{{white-space:pre-wrap;margin-top:10px;padding:12px 14px;background:#eef4ff;border-radius:8px}}
-footer{{color:#6b7280;font-size:13px;text-align:center;margin-top:24px}}
+:root{color-scheme:light;--bg:#f6f7f9;--flaeche:#fff;--rand:#e6e8ec;--text:#111827;--leise:#667085;--akzent:#4f5fd5;--weich:#f1f3f9;
+--hoch:#b42318;--hoch-bg:#fee4e2;--mittel:#93540a;--mittel-bg:#fef0c7;--niedrig:#067647;--niedrig-bg:#dcfae6}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d0f14;--flaeche:#161a22;--rand:#272d39;--text:#eef0f4;--leise:#98a2b3;--akzent:#8b98f0;--weich:#1e2430;
+--hoch:#fda29b;--hoch-bg:#4c1d1b;--mittel:#fec84b;--mittel-bg:#42300b;--niedrig:#75e0a7;--niedrig-bg:#0c3526}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;transition:background .2s,color .2s}
+main{max-width:1180px;margin:auto;padding:56px 24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:36px}
+h1{margin:0;font-size:30px;letter-spacing:-.02em;line-height:1.2}
+.sub{margin:6px 0 0;color:var(--leise)}
+button{font:inherit;cursor:pointer;color:var(--text);background:var(--flaeche);border:1px solid var(--rand);border-radius:99px;padding:7px 16px;font-size:14px}
+button:hover{border-color:var(--akzent)}
+.kpis{display:grid;grid-template-columns:1fr 1fr 2fr;gap:18px;margin-bottom:36px}
+.kpi{background:var(--flaeche);border:1px solid var(--rand);border-radius:18px;padding:22px 24px}
+.kpi small{display:block;color:var(--leise);font-size:13px}
+.kpi b{display:block;font-size:42px;line-height:1.2;margin-top:8px;letter-spacing:-.02em}
+.kpi.alarm b{color:var(--hoch)}
+.kats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.kats span{background:var(--weich);border-radius:10px;padding:6px 11px;font-size:13px}
+.filter{display:grid;gap:10px;margin-bottom:24px}
+.zeile{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.zeile label{width:88px;color:var(--leise);font-size:13px}
+.chip[aria-pressed=true]{background:var(--akzent);border-color:var(--akzent);color:var(--bg)}
+.treffer{color:var(--leise);font-size:13px;margin:0 0 14px}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:18px;align-items:start}
+.karte{background:var(--flaeche);border:1px solid var(--rand);border-radius:18px;padding:22px 24px;transition:border-color .2s}
+.karte:hover{border-color:var(--akzent)}
+.karte[hidden]{display:none}
+.hoch{--p:var(--hoch);--p-bg:var(--hoch-bg)}.mittel{--p:var(--mittel);--p-bg:var(--mittel-bg)}.niedrig{--p:var(--niedrig);--p-bg:var(--niedrig-bg)}
+.meta{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--leise)}
+.badge{background:var(--p-bg);color:var(--p);border-radius:99px;padding:3px 11px;font-weight:600;text-transform:capitalize}
+.rechts{margin-left:auto}
+.karte h2{font-size:18px;line-height:1.35;margin:16px 0 4px;letter-spacing:-.01em}
+.von{margin:0;font-size:13px;color:var(--leise);overflow-wrap:anywhere}
+.nachricht{margin:16px 0}
+.grund{margin:0 0 16px;font-size:14px;color:var(--leise)}
+.grund strong{color:var(--text);font-weight:600;margin-right:4px}
+details{border-top:1px solid var(--rand);padding-top:14px}
+summary{cursor:pointer;color:var(--akzent);font-weight:600;font-size:14px}
+.entwurf{white-space:pre-wrap;margin-top:12px;padding:16px;background:var(--weich);border-radius:12px;font-size:15px}
+footer{color:var(--leise);font-size:13px;text-align:center;margin-top:48px}
+@media(max-width:760px){main{padding:32px 16px}.kpis{grid-template-columns:1fr 1fr}.kpi.breit{grid-column:1/-1}header{align-items:flex-start}.zeile label{width:100%}}
 </style></head><body><main>
-<h1>Anfragenübersicht</h1>
-<p class="sub">{len(zeilen)} Kundenanfragen, nach Priorität sortiert</p>
-<div class="kacheln">{kacheln}</div>
-{karten}
+<header><div><h1>Anfragenübersicht</h1><p class="sub">Kundenanfragen, kategorisiert und nach Priorität sortiert</p></div>
+<button id="theme">Dunkel</button></header>
+<section class="kpis">
+<div class="kpi"><small>Anfragen gesamt</small><b>__GESAMT__</b></div>
+<div class="kpi alarm"><small>Davon hohe Priorität</small><b>__HOCH__</b></div>
+<div class="kpi breit"><small>Kategorien</small><div class="kats">__KATS__</div></div>
+</section>
+<div class="filter">
+<div class="zeile"><label>Kategorie</label>__F_KAT__</div>
+<div class="zeile"><label>Priorität</label>__F_PRIO__</div>
+</div>
+<p class="treffer" id="treffer" aria-live="polite"></p>
+<div class="raster">__KARTEN__</div>
 <footer>Demo mit frei erfundenen Daten. Antwortentwürfe vor dem Versand prüfen.</footer>
-</main></body></html>
+</main>
+<script>
+const wurzel = document.documentElement, knopf = document.getElementById('theme');
+function thema(t) { wurzel.dataset.theme = t; knopf.textContent = t === 'dark' ? 'Hell' : 'Dunkel'; }
+thema(location.hash === '#dark' ? 'dark' : 'light');
+knopf.onclick = () => thema(wurzel.dataset.theme === 'dark' ? 'light' : 'dark');
+const wahl = {kategorie: '', prioritaet: ''}, karten = [...document.querySelectorAll('.karte')];
+function filtern() {
+  let n = 0;
+  for (const k of karten) {
+    k.hidden = Object.entries(wahl).some(([g, w]) => w && k.dataset[g] !== w);
+    n += !k.hidden;
+  }
+  document.getElementById('treffer').textContent = n ? n + ' von ' + karten.length + ' Anfragen' : 'Keine Anfragen für diese Filter';
+}
+for (const c of document.querySelectorAll('.chip')) c.onclick = () => {
+  wahl[c.dataset.gruppe] = c.dataset.wert;
+  for (const o of document.querySelectorAll('.chip[data-gruppe=' + c.dataset.gruppe + ']')) o.setAttribute('aria-pressed', o === c);
+  filtern();
+};
+filtern();
+</script></body></html>
 """
+
+kats = sorted(kat_anzahl)
+werte = {
+    "__GESAMT__": str(len(zeilen)),
+    "__HOCH__": str(anzahl["hoch"]),
+    "__KATS__": "".join(f"<span>{k} <strong>{kat_anzahl[k]}</strong></span>" for k in kats),
+    "__F_KAT__": chips("kategorie", kats),
+    "__F_PRIO__": chips("prioritaet", PRIOS),
+}
+seite = vorlage
+for marke, wert in werte.items():
+    seite = seite.replace(marke, wert)
+seite = seite.replace("__KARTEN__", karten)
 
 with open("uebersicht.html", "w", encoding="utf-8") as f:
     f.write(seite)

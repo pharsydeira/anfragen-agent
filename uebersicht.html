@@ -3,175 +3,232 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anfragenübersicht</title>
 <style>
-body{font:16px/1.55 system-ui,sans-serif;background:#f3f4f6;color:#1f2937;margin:0;padding:32px 16px}
-main{max-width:860px;margin:auto}
-h1{margin:0} .sub{color:#6b7280;margin:4px 0 24px}
-.kacheln{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
-.kachel{flex:1;min-width:140px;background:#fff;border-radius:10px;padding:14px;border-top:4px solid var(--f)}
-.kachel b{display:block;font-size:28px}
-.hoch{--f:#c62828} .mittel{--f:#b45309} .niedrig{--f:#2e7d32}
-article{background:#fff;border-radius:10px;padding:16px 20px;margin-bottom:14px;border-left:5px solid var(--f)}
-article h2{font-size:18px;margin:6px 0 2px}
-.meta,.von{color:#6b7280;font-size:13px;margin:0}
-.badge{background:var(--f);color:#fff;border-radius:99px;padding:2px 10px;margin-right:6px}
-blockquote{margin:12px 0;padding:10px 14px;background:#f9fafb;border-radius:8px}
-summary{cursor:pointer;font-weight:600}
-.entwurf{white-space:pre-wrap;margin-top:10px;padding:12px 14px;background:#eef4ff;border-radius:8px}
-footer{color:#6b7280;font-size:13px;text-align:center;margin-top:24px}
+:root{color-scheme:light;--bg:#f6f7f9;--flaeche:#fff;--rand:#e6e8ec;--text:#111827;--leise:#667085;--akzent:#4f5fd5;--weich:#f1f3f9;
+--hoch:#b42318;--hoch-bg:#fee4e2;--mittel:#93540a;--mittel-bg:#fef0c7;--niedrig:#067647;--niedrig-bg:#dcfae6}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d0f14;--flaeche:#161a22;--rand:#272d39;--text:#eef0f4;--leise:#98a2b3;--akzent:#8b98f0;--weich:#1e2430;
+--hoch:#fda29b;--hoch-bg:#4c1d1b;--mittel:#fec84b;--mittel-bg:#42300b;--niedrig:#75e0a7;--niedrig-bg:#0c3526}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;transition:background .2s,color .2s}
+main{max-width:1180px;margin:auto;padding:56px 24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:36px}
+h1{margin:0;font-size:30px;letter-spacing:-.02em;line-height:1.2}
+.sub{margin:6px 0 0;color:var(--leise)}
+button{font:inherit;cursor:pointer;color:var(--text);background:var(--flaeche);border:1px solid var(--rand);border-radius:99px;padding:7px 16px;font-size:14px}
+button:hover{border-color:var(--akzent)}
+.kpis{display:grid;grid-template-columns:1fr 1fr 2fr;gap:18px;margin-bottom:36px}
+.kpi{background:var(--flaeche);border:1px solid var(--rand);border-radius:18px;padding:22px 24px}
+.kpi small{display:block;color:var(--leise);font-size:13px}
+.kpi b{display:block;font-size:42px;line-height:1.2;margin-top:8px;letter-spacing:-.02em}
+.kpi.alarm b{color:var(--hoch)}
+.kats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.kats span{background:var(--weich);border-radius:10px;padding:6px 11px;font-size:13px}
+.filter{display:grid;gap:10px;margin-bottom:24px}
+.zeile{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.zeile label{width:88px;color:var(--leise);font-size:13px}
+.chip[aria-pressed=true]{background:var(--akzent);border-color:var(--akzent);color:var(--bg)}
+.treffer{color:var(--leise);font-size:13px;margin:0 0 14px}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:18px;align-items:start}
+.karte{background:var(--flaeche);border:1px solid var(--rand);border-radius:18px;padding:22px 24px;transition:border-color .2s}
+.karte:hover{border-color:var(--akzent)}
+.karte[hidden]{display:none}
+.hoch{--p:var(--hoch);--p-bg:var(--hoch-bg)}.mittel{--p:var(--mittel);--p-bg:var(--mittel-bg)}.niedrig{--p:var(--niedrig);--p-bg:var(--niedrig-bg)}
+.meta{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--leise)}
+.badge{background:var(--p-bg);color:var(--p);border-radius:99px;padding:3px 11px;font-weight:600;text-transform:capitalize}
+.rechts{margin-left:auto}
+.karte h2{font-size:18px;line-height:1.35;margin:16px 0 4px;letter-spacing:-.01em}
+.von{margin:0;font-size:13px;color:var(--leise);overflow-wrap:anywhere}
+.nachricht{margin:16px 0}
+.grund{margin:0 0 16px;font-size:14px;color:var(--leise)}
+.grund strong{color:var(--text);font-weight:600;margin-right:4px}
+details{border-top:1px solid var(--rand);padding-top:14px}
+summary{cursor:pointer;color:var(--akzent);font-weight:600;font-size:14px}
+.entwurf{white-space:pre-wrap;margin-top:12px;padding:16px;background:var(--weich);border-radius:12px;font-size:15px}
+footer{color:var(--leise);font-size:13px;text-align:center;margin-top:48px}
+@media(max-width:760px){main{padding:32px 16px}.kpis{grid-template-columns:1fr 1fr}.kpi.breit{grid-column:1/-1}header{align-items:flex-start}.zeile label{width:100%}}
 </style></head><body><main>
-<h1>Anfragenübersicht</h1>
-<p class="sub">15 Kundenanfragen, nach Priorität sortiert</p>
-<div class="kacheln"><div class="kachel hoch"><b>5</b>Priorität hoch</div><div class="kachel mittel"><b>6</b>Priorität mittel</div><div class="kachel niedrig"><b>4</b>Priorität niedrig</div></div>
-<article class="hoch">
-<p class="meta"><span class="badge">hoch</span> Reklamation · 2026-12-02 · #3</p>
+<header><div><h1>Anfragenübersicht</h1><p class="sub">Kundenanfragen, kategorisiert und nach Priorität sortiert</p></div>
+<button id="theme">Dunkel</button></header>
+<section class="kpis">
+<div class="kpi"><small>Anfragen gesamt</small><b>15</b></div>
+<div class="kpi alarm"><small>Davon hohe Priorität</small><b>5</b></div>
+<div class="kpi breit"><small>Kategorien</small><div class="kats"><span>Angebot <strong>5</strong></span><span>Notfall <strong>1</strong></span><span>Rechnung <strong>3</strong></span><span>Reklamation <strong>3</strong></span><span>Termin <strong>3</strong></span></div></div>
+</section>
+<div class="filter">
+<div class="zeile"><label>Kategorie</label><button class="chip" data-gruppe="kategorie" data-wert="" aria-pressed="true">Alle</button><button class="chip" data-gruppe="kategorie" data-wert="Angebot" aria-pressed="false">Angebot</button><button class="chip" data-gruppe="kategorie" data-wert="Notfall" aria-pressed="false">Notfall</button><button class="chip" data-gruppe="kategorie" data-wert="Rechnung" aria-pressed="false">Rechnung</button><button class="chip" data-gruppe="kategorie" data-wert="Reklamation" aria-pressed="false">Reklamation</button><button class="chip" data-gruppe="kategorie" data-wert="Termin" aria-pressed="false">Termin</button></div>
+<div class="zeile"><label>Priorität</label><button class="chip" data-gruppe="prioritaet" data-wert="" aria-pressed="true">Alle</button><button class="chip" data-gruppe="prioritaet" data-wert="hoch" aria-pressed="false">Hoch</button><button class="chip" data-gruppe="prioritaet" data-wert="mittel" aria-pressed="false">Mittel</button><button class="chip" data-gruppe="prioritaet" data-wert="niedrig" aria-pressed="false">Niedrig</button></div>
+</div>
+<p class="treffer" id="treffer" aria-live="polite"></p>
+<div class="raster"><article class="karte hoch" data-prioritaet="hoch" data-kategorie="Reklamation">
+<div class="meta"><span class="badge">hoch</span><span>Reklamation</span><span class="rechts">2026-12-02 · #3</span></div>
 <h2>Farbe blättert ab</h2>
 <p class="von">Melanie Brosch · m.brosch@example.org</p>
-<blockquote>Sehr geehrte Damen und Herren, Sie haben im September unser Bad gestrichen. An der Decke blättert die Farbe bereits großflächig ab. Ich erwarte eine Nachbesserung.</blockquote>
-<p><strong>Begründung:</strong> Großflächiger Mangel kurz nach Ausführung und Forderung nach Nachbesserung.</p>
+<p class="nachricht">Sehr geehrte Damen und Herren, Sie haben im September unser Bad gestrichen. An der Decke blättert die Farbe bereits großflächig ab. Ich erwarte eine Nachbesserung.</p>
+<p class="grund"><strong>Einschätzung</strong> Großflächiger Mangel kurz nach Ausführung und Forderung nach Nachbesserung.</p>
 <details><summary>Antwortentwurf</summary><div class="entwurf">Sehr geehrte Frau Brosch,
 es tut uns leid, dass Sie mit der Decke in Ihrem Bad Ärger haben. Wir möchten uns das vor Ort ansehen und die Ursache klären. Könnten Sie uns vorab Fotos schicken? Als Termin schlagen wir [Terminvorschlag] vor.
 Freundliche Grüße
 Ihr Malerbetrieb Farbenfroh</div></details>
-</article><article class="hoch">
-<p class="meta"><span class="badge">hoch</span> Reklamation · 2026-12-08 · #8</p>
+</article><article class="karte hoch" data-prioritaet="hoch" data-kategorie="Reklamation">
+<div class="meta"><span class="badge">hoch</span><span>Reklamation</span><span class="rechts">2026-12-08 · #8</span></div>
 <h2>Parkett beschädigt</h2>
 <p class="von">Claudia Niemeyer · c.niemeyer@example.com</p>
-<blockquote>Ihre Mitarbeiter haben beim Streichen nicht richtig abgedeckt. Auf unserem Eichenparkett sind Farbflecken und ein tiefer Kratzer von der Leiter. Fotos kann ich schicken. Wer kommt für den Schaden auf?</blockquote>
-<p><strong>Begründung:</strong> Möglicher Sachschaden mit offener Haftungsfrage.</p>
+<p class="nachricht">Ihre Mitarbeiter haben beim Streichen nicht richtig abgedeckt. Auf unserem Eichenparkett sind Farbflecken und ein tiefer Kratzer von der Leiter. Fotos kann ich schicken. Wer kommt für den Schaden auf?</p>
+<p class="grund"><strong>Einschätzung</strong> Möglicher Sachschaden mit offener Haftungsfrage.</p>
 <details><summary>Antwortentwurf</summary><div class="entwurf">Sehr geehrte Frau Niemeyer,
 es tut uns leid, von den Schäden an Ihrem Parkett zu hören. Bitte schicken Sie uns die angebotenen Fotos. Wir klären den Hergang mit unserem Team, sehen uns den Boden gern vor Ort an und prüfen die Frage der Kostenübernahme, gegebenenfalls mit unserer Versicherung. Sie hören von uns bis [Datum].
 Freundliche Grüße
 Ihr Malerbetrieb Farbenfroh</div></details>
-</article><article class="hoch">
-<p class="meta"><span class="badge">hoch</span> Termin · 2026-12-11 · #11</p>
+</article><article class="karte hoch" data-prioritaet="hoch" data-kategorie="Termin">
+<div class="meta"><span class="badge">hoch</span><span>Termin</span><span class="rechts">2026-12-11 · #11</span></div>
 <h2>Termin in den Schließtagen</h2>
 <p class="von">Kita Sonnenkiesel · leitung@kita-sonnenkiesel.example</p>
-<blockquote>Unsere Kita ist vom 28.12. bis 31.12. geschlossen. Wäre es möglich, in dieser Zeit zwei Gruppenräume mit emissionsarmer Farbe zu streichen?</blockquote>
-<p><strong>Begründung:</strong> Enges Zeitfenster vom 28. bis 31.12. erfordert sofortige Planung.</p>
+<p class="nachricht">Unsere Kita ist vom 28.12. bis 31.12. geschlossen. Wäre es möglich, in dieser Zeit zwei Gruppenräume mit emissionsarmer Farbe zu streichen?</p>
+<p class="grund"><strong>Einschätzung</strong> Enges Zeitfenster vom 28. bis 31.12. erfordert sofortige Planung.</p>
 <details><summary>Antwortentwurf</summary><div class="entwurf">Guten Tag,
 vielen Dank für Ihre Anfrage. Wir prüfen umgehend, ob wir die beiden Gruppenräume in Ihren Schließtagen mit emissionsarmer Farbe streichen können, einschließlich Trocknungs- und Lüftungszeit. Bitte nennen Sie uns die Raumgrößen und ab wann wir Zugang hätten. Sie erhalten unsere Rückmeldung bis [Datum].
 Freundliche Grüße
 Ihr Malerbetrieb Farbenfroh</div></details>
-</article><article class="hoch">
-<p class="meta"><span class="badge">hoch</span> Reklamation · 2026-12-13 · #13</p>
+</article><article class="karte hoch" data-prioritaet="hoch" data-kategorie="Reklamation">
+<div class="meta"><span class="badge">hoch</span><span>Reklamation</span><span class="rechts">2026-12-13 · #13</span></div>
 <h2>Falscher Farbton</h2>
 <p class="von">Nadine Ostermann · n.ostermann@example.net</p>
-<blockquote>Wir hatten für die Küche Salbeigrün bestellt, gestrichen wurde aber ein deutlich dunkleres Grün. Das ist so nicht akzeptabel. Wie lösen wir das?</blockquote>
-<p><strong>Begründung:</strong> Deutlich verärgerte Kundin und mögliche Fehlausführung.</p>
+<p class="nachricht">Wir hatten für die Küche Salbeigrün bestellt, gestrichen wurde aber ein deutlich dunkleres Grün. Das ist so nicht akzeptabel. Wie lösen wir das?</p>
+<p class="grund"><strong>Einschätzung</strong> Deutlich verärgerte Kundin und mögliche Fehlausführung.</p>
 <details><summary>Antwortentwurf</summary><div class="entwurf">Sehr geehrte Frau Ostermann,
 wir können gut verstehen, dass Sie enttäuscht sind, wenn der Farbton in Ihrer Küche nicht Ihrer Vorstellung entspricht. Wir prüfen die Auftragsunterlagen und möchten das Ergebnis gemeinsam mit Ihnen ansehen. Würde Ihnen [Terminvorschlag] passen? Danach besprechen wir die passende Lösung.
 Freundliche Grüße
 Ihr Malerbetrieb Farbenfroh</div></details>
-</article><article class="hoch">
-<p class="meta"><span class="badge">hoch</span> Notfall · 2026-12-15 · #15</p>
+</article><article class="karte hoch" data-prioritaet="hoch" data-kategorie="Notfall">
+<div class="meta"><span class="badge">hoch</span><span>Notfall</span><span class="rechts">2026-12-15 · #15</span></div>
 <h2>DRINGEND: Wasserschaden</h2>
 <p class="von">Carina Lohmeier · c.lohmeier@example.com</p>
-<blockquote>Bei uns ist heute Nacht ein Rohr geplatzt, Decke und Wand im Ladengeschäft sind voller Wasserflecken und es riecht muffig. Am Samstag, 19.12., ist unser Weihnachtsverkauf. Können Sie sofort jemanden schicken?</blockquote>
-<p><strong>Begründung:</strong> Akuter Wasserschaden und Verkaufstermin am 19.12.</p>
+<p class="nachricht">Bei uns ist heute Nacht ein Rohr geplatzt, Decke und Wand im Ladengeschäft sind voller Wasserflecken und es riecht muffig. Am Samstag, 19.12., ist unser Weihnachtsverkauf. Können Sie sofort jemanden schicken?</p>
+<p class="grund"><strong>Einschätzung</strong> Akuter Wasserschaden und Verkaufstermin am 19.12.</p>
 <details><summary>Antwortentwurf</summary><div class="entwurf">Sehr geehrte Frau Lohmeier,
 das tut uns sehr leid. Bitte stellen Sie sicher, dass das Wasser abgestellt ist, lassen Sie die Elektrik prüfen, bevor Sie sie in den nassen Bereichen nutzen, und informieren Sie Ihre Versicherung. Streichen ist erst möglich, wenn Decke und Wand trocken sind, deshalb ist womöglich zuerst eine Trocknungsfirma nötig. Wir rufen Sie zur Einschätzung zurück, bitte schicken Sie uns Ihre Telefonnummer. [Verfügbarkeit vor dem 19.12. prüfen]
 Freundliche Grüße
 Ihr Malerbetrieb Farbenfroh</div></details>
-</article><article class="mittel">
-<p class="meta"><span class="badge">mittel</span> Termin · 2026-12-01 · #2</p>
+</article><article class="karte mittel" data-prioritaet="mittel" data-kategorie="Termin">
+<div class="meta"><span class="badge">mittel</span><span>Termin</span><span class="rechts">2026-12-01 · #2</span></div>
 <h2>Termin zur Besichtigung</h2>
 <p class="von">Jonas Feldkamp · j.feldkamp@example.net</p>
-<blockquote>Hallo, könnten Sie nächste Woche Dienstag oder Donnerstag ab 16 Uhr zur Besichtigung kommen? Es geht um zwei Kinderzimmer.</blockquote>
-<p><strong>Begründung:</strong> Konkreter Terminwunsch für die nächsten Tage.</p>
+<p class="nachricht">Hallo, könnten Sie nächste Woche Dienstag oder Donnerstag ab 16 Uhr zur Besichtigung kommen? Es geht um zwei Kinderzimmer.</p>
+<p class="grund"><strong>Einschätzung</strong> Konkreter Terminwunsch für die nächsten Tage.</p>
 <details><summary>Antwortentwurf</summary><div class="entwurf">Hallo Herr Feldkamp,
 danke für Ihre Nachricht. Wir sehen uns die beiden Kinderzimmer gern an und prüfen, ob [Tag und Uhrzeit] bei uns frei ist. Bitte schicken Sie uns noch Ihre Adresse.
 Freundliche Grüße
 Ihr Malerbetrieb Farbenfroh</div></details>
-</article><article class="mittel">
-<p class="meta"><span class="badge">mittel</span> Rechnung · 2026-12-03 · #4</p>
+</article><article class="karte mittel" data-prioritaet="mittel" data-kategorie="Rechnung">
+<div class="meta"><span class="badge">mittel</span><span>Rechnung</span><span class="rechts">2026-12-03 · #4</span></div>
 <h2>Frage zu Rechnung 2026-0412</h2>
 <p class="von">Thomas Ehrling · t.ehrling@example.com</p>
-<blockquote>Hallo, auf der Rechnung 2026-0412 stehen 14 Arbeitsstunden, im Angebot waren 10 veranschlagt. Können Sie mir die Differenz erklären?</blockquote>
-<p><strong>Begründung:</strong> Abweichung zwischen Angebot und Rechnung muss geklärt werden.</p>
+<p class="nachricht">Hallo, auf der Rechnung 2026-0412 stehen 14 Arbeitsstunden, im Angebot waren 10 veranschlagt. Können Sie mir die Differenz erklären?</p>
+<p class="grund"><strong>Einschätzung</strong> Abweichung zwischen Angebot und Rechnung muss geklärt werden.</p>
 <details><summary>Antwortentwurf</summary><div class="entwurf">Guten Tag Herr Ehrling,
 vielen Dank für Ihren Hinweis zur Rechnung 2026-0412. Wir gleichen die Stundenzettel mit dem Angebot ab und erläutern Ihnen die Differenz bis [Datum]. Sollte uns ein Fehler unterlaufen sein, erhalten Sie eine korrigierte Rechnung.
 Freundliche Grüße
 Ihr Malerbetrieb Farbenfroh</div></details>
-</article><article class="mittel">
-<p class="meta"><span class="badge">mittel</span> Termin · 2026-12-05 · #6</p>
+</article><article class="karte mittel" data-prioritaet="mittel" data-kategorie="Termin">
+<div class="meta"><span class="badge">mittel</span><span>Termin</span><span class="rechts">2026-12-05 · #6</span></div>
 <h2>Termin verschieben</h2>
 <p class="von">Peter Waldner · peter.waldner@example.org</p>
-<blockquote>Leider bin ich am 17.12. beruflich unterwegs. Können wir den vereinbarten Termin für den Flur auf Januar verschieben?</blockquote>
-<p><strong>Begründung:</strong> Bestehender Termin am 17.12. muss umgeplant werden.</p>
+<p class="nachricht">Leider bin ich am 17.12. beruflich unterwegs. Können wir den vereinbarten Termin für den Flur auf Januar verschieben?</p>
+<p class="grund"><strong>Einschätzung</strong> Bestehender Termin am 17.12. muss umgeplant werden.</p>
 <details><summary>Antwortentwurf</summary><div class="entwurf">Guten Tag Herr Waldner,
 danke, dass Sie uns rechtzeitig Bescheid geben. Wir verschieben die Arbeiten im Flur gern in den Januar. Würde Ihnen [Terminvorschlag] passen?
 Freundliche Grüße
 Ihr Malerbetrieb Farbenfroh</div></details>
-</article><article class="mittel">
-<p class="meta"><span class="badge">mittel</span> Angebot · 2026-12-07 · #7</p>
+</article><article class="karte mittel" data-prioritaet="mittel" data-kategorie="Angebot">
+<div class="meta"><span class="badge">mittel</span><span>Angebot</span><span class="rechts">2026-12-07 · #7</span></div>
 <h2>Rahmenangebot Treppenhäuser</h2>
 <p class="von">Hausverwaltung Lindqvist · info@hv-lindqvist.example</p>
-<blockquote>Wir betreuen sechs Mehrfamilienhäuser und möchten 2027 alle Treppenhäuser renovieren lassen. Bieten Sie Rahmenverträge an? Bitte um ein Gespräch im Januar.</blockquote>
-<p><strong>Begründung:</strong> Großes Auftragspotenzial mit sechs Häusern.</p>
+<p class="nachricht">Wir betreuen sechs Mehrfamilienhäuser und möchten 2027 alle Treppenhäuser renovieren lassen. Bieten Sie Rahmenverträge an? Bitte um ein Gespräch im Januar.</p>
+<p class="grund"><strong>Einschätzung</strong> Großes Auftragspotenzial mit sechs Häusern.</p>
 <details><summary>Antwortentwurf</summary><div class="entwurf">Sehr geehrte Damen und Herren,
 vielen Dank für Ihr Interesse an einer Zusammenarbeit. Gern besprechen wir die Renovierung Ihrer Treppenhäuser und die Möglichkeit eines Rahmenvertrags persönlich. Würde Ihnen [Terminvorschlag im Januar] passen? Hilfreich wären vorab die Adressen und die Zahl der Etagen je Haus.
 Freundliche Grüße
 Ihr Malerbetrieb Farbenfroh</div></details>
-</article><article class="mittel">
-<p class="meta"><span class="badge">mittel</span> Rechnung · 2026-12-12 · #12</p>
+</article><article class="karte mittel" data-prioritaet="mittel" data-kategorie="Rechnung">
+<div class="meta"><span class="badge">mittel</span><span>Rechnung</span><span class="rechts">2026-12-12 · #12</span></div>
 <h2>Mahnung trotz Zahlung</h2>
 <p class="von">Dieter Kallweit · d.kallweit@example.com</p>
-<blockquote>Ich habe heute eine Zahlungserinnerung bekommen, obwohl ich die Rechnung 2026-0398 am 28.11. überwiesen habe. Bitte prüfen Sie das.</blockquote>
-<p><strong>Begründung:</strong> Möglicher Buchungsfehler mit Risiko weiterer Mahnungen.</p>
+<p class="nachricht">Ich habe heute eine Zahlungserinnerung bekommen, obwohl ich die Rechnung 2026-0398 am 28.11. überwiesen habe. Bitte prüfen Sie das.</p>
+<p class="grund"><strong>Einschätzung</strong> Möglicher Buchungsfehler mit Risiko weiterer Mahnungen.</p>
 <details><summary>Antwortentwurf</summary><div class="entwurf">Guten Tag Herr Kallweit,
 vielen Dank für Ihren Hinweis. Wir prüfen den Zahlungseingang zur Rechnung 2026-0398 und setzen uns umgehend mit Ihnen in Verbindung. Ein Überweisungsbeleg würde die Klärung beschleunigen. Falls sich Ihre Zahlung und unsere Erinnerung überschnitten haben, bitten wir um Entschuldigung.
 Freundliche Grüße
 Ihr Malerbetrieb Farbenfroh</div></details>
-</article><article class="mittel">
-<p class="meta"><span class="badge">mittel</span> Angebot · 2026-12-14 · #14</p>
+</article><article class="karte mittel" data-prioritaet="mittel" data-kategorie="Angebot">
+<div class="meta"><span class="badge">mittel</span><span>Angebot</span><span class="rechts">2026-12-14 · #14</span></div>
 <h2>Büro streichen</h2>
 <p class="von">Florian Brehmer · f.brehmer@example.org</p>
-<blockquote>Guten Tag, wir ziehen im März in neue Büroräume (ca. 240 m² Wandfläche) und bräuchten ein Angebot inklusive Arbeiten am Wochenende.</blockquote>
-<p><strong>Begründung:</strong> Größerer Auftrag mit festem Zeitrahmen im März.</p>
+<p class="nachricht">Guten Tag, wir ziehen im März in neue Büroräume (ca. 240 m² Wandfläche) und bräuchten ein Angebot inklusive Arbeiten am Wochenende.</p>
+<p class="grund"><strong>Einschätzung</strong> Größerer Auftrag mit festem Zeitrahmen im März.</p>
 <details><summary>Antwortentwurf</summary><div class="entwurf">Guten Tag Herr Brehmer,
 vielen Dank für Ihre Anfrage zu Ihren neuen Büroräumen. Gern erstellen wir ein Angebot und prüfen die Ausführung am Wochenende. Wann könnten wir die Räume besichtigen, und gibt es bereits ein festes Umzugsdatum?
 Freundliche Grüße
 Ihr Malerbetrieb Farbenfroh</div></details>
-</article><article class="niedrig">
-<p class="meta"><span class="badge">niedrig</span> Angebot · 2026-11-30 · #1</p>
+</article><article class="karte niedrig" data-prioritaet="niedrig" data-kategorie="Angebot">
+<div class="meta"><span class="badge">niedrig</span><span>Angebot</span><span class="rechts">2026-11-30 · #1</span></div>
 <h2>Angebot Wohnzimmer streichen</h2>
 <p class="von">Sabine Reuter · sabine.reuter@example.com</p>
-<blockquote>Guten Tag, wir möchten unser Wohnzimmer (ca. 32 m², Deckenhöhe 2,60 m) weiß streichen lassen. Könnten Sie uns ein Angebot machen?</blockquote>
-<p><strong>Begründung:</strong> Standardanfrage ohne Zeitdruck.</p>
+<p class="nachricht">Guten Tag, wir möchten unser Wohnzimmer (ca. 32 m², Deckenhöhe 2,60 m) weiß streichen lassen. Könnten Sie uns ein Angebot machen?</p>
+<p class="grund"><strong>Einschätzung</strong> Standardanfrage ohne Zeitdruck.</p>
 <details><summary>Antwortentwurf</summary><div class="entwurf">Guten Tag Frau Reuter,
 vielen Dank für Ihre Anfrage. Gern erstellen wir Ihnen ein Angebot für Ihr Wohnzimmer. Könnten Sie uns mitteilen, ob die Decke mitgestrichen werden soll, und uns ein paar Fotos schicken? Alternativ kommen wir zur Besichtigung: [Terminvorschlag].
 Freundliche Grüße
 Ihr Malerbetrieb Farbenfroh</div></details>
-</article><article class="niedrig">
-<p class="meta"><span class="badge">niedrig</span> Angebot · 2026-12-04 · #5</p>
+</article><article class="karte niedrig" data-prioritaet="niedrig" data-kategorie="Angebot">
+<div class="meta"><span class="badge">niedrig</span><span>Angebot</span><span class="rechts">2026-12-04 · #5</span></div>
 <h2>Fassade im Frühjahr</h2>
 <p class="von">Aylin Sarıkaya · aylin.sarikaya@example.net</p>
-<blockquote>Guten Tag, wir planen für April oder Mai einen neuen Fassadenanstrich an unserem Einfamilienhaus (ca. 180 m²). Was würde das ungefähr kosten? Es eilt nicht.</blockquote>
-<p><strong>Begründung:</strong> Langfristige Planung und ausdrücklich nicht eilig.</p>
+<p class="nachricht">Guten Tag, wir planen für April oder Mai einen neuen Fassadenanstrich an unserem Einfamilienhaus (ca. 180 m²). Was würde das ungefähr kosten? Es eilt nicht.</p>
+<p class="grund"><strong>Einschätzung</strong> Langfristige Planung und ausdrücklich nicht eilig.</p>
 <details><summary>Antwortentwurf</summary><div class="entwurf">Guten Tag Frau Sarıkaya,
 vielen Dank für Ihr Interesse an einem Fassadenanstrich. Für eine seriöse Kosteneinschätzung müssen wir Untergrund und Gerüstbedarf beurteilen. Gern vereinbaren wir eine Besichtigung: [Terminvorschlag].
 Freundliche Grüße
 Ihr Malerbetrieb Farbenfroh</div></details>
-</article><article class="niedrig">
-<p class="meta"><span class="badge">niedrig</span> Rechnung · 2026-12-09 · #9</p>
+</article><article class="karte niedrig" data-prioritaet="niedrig" data-kategorie="Rechnung">
+<div class="meta"><span class="badge">niedrig</span><span>Rechnung</span><span class="rechts">2026-12-09 · #9</span></div>
 <h2>Rechnung für Steuererklärung</h2>
 <p class="von">Markus Obholzer · m.obholzer@example.net</p>
-<blockquote>Könnten Sie mir für die Rechnung 2026-0377 eine Version schicken, in der Lohn- und Materialkosten getrennt ausgewiesen sind? Ich brauche das fürs Finanzamt (Handwerkerleistungen).</blockquote>
-<p><strong>Begründung:</strong> Routinemäßige Dokumentenanfrage ohne Frist.</p>
+<p class="nachricht">Könnten Sie mir für die Rechnung 2026-0377 eine Version schicken, in der Lohn- und Materialkosten getrennt ausgewiesen sind? Ich brauche das fürs Finanzamt (Handwerkerleistungen).</p>
+<p class="grund"><strong>Einschätzung</strong> Routinemäßige Dokumentenanfrage ohne Frist.</p>
 <details><summary>Antwortentwurf</summary><div class="entwurf">Guten Tag Herr Obholzer,
 sehr gern. Sie erhalten die Rechnung 2026-0377 mit getrennt ausgewiesenen Lohn- und Materialkosten bis [Datum].
 Freundliche Grüße
 Ihr Malerbetrieb Farbenfroh</div></details>
-</article><article class="niedrig">
-<p class="meta"><span class="badge">niedrig</span> Angebot · 2026-12-10 · #10</p>
+</article><article class="karte niedrig" data-prioritaet="niedrig" data-kategorie="Angebot">
+<div class="meta"><span class="badge">niedrig</span><span>Angebot</span><span class="rechts">2026-12-10 · #10</span></div>
 <h2>Tapezieren Schlafzimmer</h2>
 <p class="von">Lena Vossberg · lena.vossberg@example.org</p>
-<blockquote>Hallo! Tapezieren Sie auch? Wir hätten gern eine Vliestapete an einer Wand (4,5 m breit). Tapete ist schon vorhanden.</blockquote>
-<p><strong>Begründung:</strong> Kleiner Auftrag ohne Zeitdruck.</p>
+<p class="nachricht">Hallo! Tapezieren Sie auch? Wir hätten gern eine Vliestapete an einer Wand (4,5 m breit). Tapete ist schon vorhanden.</p>
+<p class="grund"><strong>Einschätzung</strong> Kleiner Auftrag ohne Zeitdruck.</p>
 <details><summary>Antwortentwurf</summary><div class="entwurf">Hallo Frau Vossberg,
 vielen Dank für Ihre Anfrage. [Bitte bestätigen, ob Tapezierarbeiten angeboten werden.] Für ein Angebot bräuchten wir die Wandhöhe, ein Foto der Wand und die Angaben zum Rapport Ihrer Tapete.
 Freundliche Grüße
 Ihr Malerbetrieb Farbenfroh</div></details>
-</article>
+</article></div>
 <footer>Demo mit frei erfundenen Daten. Antwortentwürfe vor dem Versand prüfen.</footer>
-</main></body></html>
+</main>
+<script>
+const wurzel = document.documentElement, knopf = document.getElementById('theme');
+function thema(t) { wurzel.dataset.theme = t; knopf.textContent = t === 'dark' ? 'Hell' : 'Dunkel'; }
+thema(location.hash === '#dark' ? 'dark' : 'light');
+knopf.onclick = () => thema(wurzel.dataset.theme === 'dark' ? 'light' : 'dark');
+const wahl = {kategorie: '', prioritaet: ''}, karten = [...document.querySelectorAll('.karte')];
+function filtern() {
+  let n = 0;
+  for (const k of karten) {
+    k.hidden = Object.entries(wahl).some(([g, w]) => w && k.dataset[g] !== w);
+    n += !k.hidden;
+  }
+  document.getElementById('treffer').textContent = n ? n + ' von ' + karten.length + ' Anfragen' : 'Keine Anfragen für diese Filter';
+}
+for (const c of document.querySelectorAll('.chip')) c.onclick = () => {
+  wahl[c.dataset.gruppe] = c.dataset.wert;
+  for (const o of document.querySelectorAll('.chip[data-gruppe=' + c.dataset.gruppe + ']')) o.setAttribute('aria-pressed', o === c);
+  filtern();
+};
+filtern();
+</script></body></html>
