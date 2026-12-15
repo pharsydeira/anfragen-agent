@@ -1,61 +1,61 @@
 id,datum,name,email,betreff,kategorie,prioritaet,begruendung,antwortentwurf
-1,2026-11-30,Emily Carter,emily.carter@example.com,Quote for living room,Angebot,niedrig,Standard request with no time pressure.,"Dear Emily,
-thank you for getting in touch. We'd be happy to put together a quote for your living room. Could you let us know whether the ceiling should be painted too, and send us a few photos? Alternatively, we can come and have a look: [proposed date].
+1,2026-11-30,Emily Carter,emily.carter@example.com,Quote for living room,Angebot,niedrig,General quote request with no deadline.,"Dear Emily,
+thank you for your enquiry about painting your living room white. We would be happy to prepare a quote. Could you tell us whether the ceiling is included and send a few photos of the room? If you prefer a site visit, we can suggest [proposed date].
 Kind regards,
 Brightside Painting & Decorating"
-2,2026-12-01,James Whitfield,j.whitfield@example.net,Site visit next week,Termin,mittel,Specific request for a visit in the coming days.,"Hi James,
-thanks for your message. We'd be glad to take a look at both bedrooms and will check whether [day and time] is free on our side. Could you send us your address?
+2,2026-12-01,James Whitfield,j.whitfield@example.net,Site visit next week,Termin,mittel,Requests a site visit next week.,"Hi James,
+thanks for getting in touch about the two bedrooms. We'll check whether we can come round at [day and time after 4pm]. Could you send us your address and a phone number so we can confirm?
 Kind regards,
 Brightside Painting & Decorating"
-3,2026-12-02,Sarah Donnelly,s.donnelly@example.org,Paint already peeling,Reklamation,hoch,"Large defect shortly after the work, with a demand for rectification.","Dear Sarah,
-we're sorry you're having trouble with your bathroom ceiling. We'd like to see it in person and find out what has caused this. Could you send us some photos beforehand? We would suggest [proposed date] for a visit.
+3,2026-12-02,Sarah Donnelly,s.donnelly@example.org,Paint already peeling,Reklamation,hoch,Upset about large-scale peeling only months after the work.,"Dear Sarah,
+we're sorry to hear the paint on your bathroom ceiling is peeling. We would like to inspect it in person to establish the cause. Could you send us some photos in the meantime? We can suggest [proposed date] for the visit and will discuss the next steps with you then.
 Kind regards,
 Brightside Painting & Decorating"
-4,2026-12-03,Daniel Okafor,d.okafor@example.com,Question about invoice 2026-118,Rechnung,mittel,Discrepancy between quote and invoice needs clarifying.,"Hi Daniel,
-thank you for raising this. We'll check the timesheets for invoice 2026-118 against the quote and explain the difference by [date]. If we have made a mistake, we'll send you a corrected invoice.
+4,2026-12-03,Daniel Okafor,d.okafor@example.com,Question about invoice 2026-118,Rechnung,mittel,Invoiced hours differ from the quote and need explaining.,"Hi Daniel,
+thank you for flagging the hours on invoice 2026-118. We'll check our timesheets against the original quote. You'll have an explanation from us by [date]. If the invoice turns out to be wrong, we'll issue a corrected one.
 Kind regards,
 Brightside Painting & Decorating"
-5,2026-12-04,Priya Raman,priya.raman@example.net,Exterior painting in spring,Angebot,niedrig,"Long-term planning, explicitly not urgent.","Dear Priya,
-thank you for thinking of us for your exterior painting. To give you a reliable estimate we would need to see the surfaces and check whether scaffolding is required. We'd be happy to arrange a visit: [proposed date].
+5,2026-12-04,Priya Raman,priya.raman@example.net,Exterior painting in spring,Angebot,niedrig,Planned for spring and explicitly not urgent.,"Dear Priya,
+thank you for considering us for the outside of your house. A reliable price depends on the condition of the surfaces and any scaffolding needed, so we'd like to see the house first. Would [proposed date] suit you for a visit? We can then prepare a written quote.
 Kind regards,
 Brightside Painting & Decorating"
-6,2026-12-05,Tom Ashworth,tom.ashworth@example.org,Need to reschedule,Termin,mittel,Existing appointment on 17 December has to be rescheduled.,"Hi Tom,
-thanks for letting us know in good time. We'd be happy to move the hallway job to January. Would [proposed date] suit you?
+6,2026-12-05,Tom Ashworth,tom.ashworth@example.org,Need to reschedule,Termin,mittel,An existing appointment on 17 December needs moving.,"Hi Tom,
+thanks for letting us know in good time. We'll check our January diary for the hallway job. Would [proposed date] work for you?
 Kind regards,
 Brightside Painting & Decorating"
-7,2026-12-07,Harbourside Property Management,office@harbourside-pm.example,Framework agreement for stairwells,Angebot,mittel,High order potential across six buildings.,"Dear Harbourside team,
-thank you for your interest in working with us. We'd be glad to discuss the stairwells and a possible framework agreement in person. Would [proposed date in January] work for you? It would help to have the addresses and the number of floors per building beforehand.
+7,2026-12-07,Harbourside Property Management,office@harbourside-pm.example,Framework agreement for stairwells,Angebot,mittel,Six buildings and a possible framework agreement mean high order potential.,"Dear Harbourside team,
+thank you for thinking of us for your stairwells. [Please confirm whether framework agreements are offered.] We would be glad to meet, for example on [proposed date in January]. It would help to have the addresses and the number of floors in each building beforehand.
 Kind regards,
 Brightside Painting & Decorating"
-8,2026-12-08,Rachel Simmons,r.simmons@example.com,Damaged floor,Reklamation,hoch,Possible property damage with an open liability question.,"Dear Rachel,
-we're sorry to hear about your floor. Please do send us the photos. We'll go through what happened with our team, would like to see the floor in person, and will look into the question of costs, with our insurer if necessary. You'll hear from us by [date].
+8,2026-12-08,Rachel Simmons,r.simmons@example.com,Damaged floor,Reklamation,hoch,Reported property damage with an open liability question.,"Dear Rachel,
+we're sorry to hear about the marks and the scratch on your floor. Please send us the photos you mentioned. We'll speak to the team involved and would like to see the floor in person. The question of costs needs to be looked into first, with our insurer if necessary, and we'll update you by [date].
 Kind regards,
 Brightside Painting & Decorating"
-9,2026-12-09,Oliver Bennett,o.bennett@example.net,Itemised invoice,Rechnung,niedrig,Routine document request without a deadline.,"Hi Oliver,
-of course. We'll send you invoice 2026-102 with labour and materials itemised separately by [date].
+9,2026-12-09,Oliver Bennett,o.bennett@example.net,Itemised invoice,Rechnung,niedrig,Routine request for an itemised invoice.,"Hi Oliver,
+thanks for your message. We'll prepare a version of invoice 2026-102 with labour and materials shown separately. You should have it by [date]. Please let us know if your records require any other details.
 Kind regards,
 Brightside Painting & Decorating"
-10,2026-12-10,Grace Holloway,grace.holloway@example.org,Wallpapering a bedroom wall,Angebot,niedrig,Small job with no time pressure.,"Hi Grace,
-thank you for your enquiry. [Please confirm whether wallpapering is offered.] To prepare a quote we would need the height of the wall, a photo of it and the pattern repeat of your wallpaper.
+10,2026-12-10,Grace Holloway,grace.holloway@example.org,Wallpapering a bedroom wall,Angebot,niedrig,Small job without time pressure.,"Hi Grace,
+thank you for your enquiry. [Please confirm whether wallpapering is offered.] To prepare a quote for your wall, we would need its height and a photo. The type of paper and its pattern repeat would also be helpful.
 Kind regards,
 Brightside Painting & Decorating"
-11,2026-12-11,Little Acorns Nursery,manager@little-acorns.example,Painting while we're closed,Termin,hoch,Tight window from 28 to 31 December requires planning now.,"Hello,
-thank you for getting in touch. We'll check straight away whether we can paint both classrooms with low-VOC paint while you're closed, including time for drying and airing. Could you tell us the room sizes and from when we would have access? We'll get back to you by [date].
+11,2026-12-11,Little Acorns Nursery,manager@little-acorns.example,Painting while we're closed,Termin,hoch,"Narrow window from 28 to 31 December, less than two weeks away.","Hello,
+thank you for getting in touch. We'll check whether we can paint both classrooms while you're closed, allowing for drying and airing before the children return. Could you send us the room sizes and tell us when we would have access? We'll get back to you by [date].
 Kind regards,
 Brightside Painting & Decorating"
-12,2026-12-12,George Mallory,g.mallory@example.com,Reminder despite payment,Rechnung,mittel,Possible booking error with a risk of further reminders.,"Dear George,
-thank you for letting us know. We'll check for your payment against invoice 2026-109 and come back to you as soon as we can. A copy of the transfer confirmation would help us resolve this faster. If your payment and our reminder crossed, please accept our apologies.
+12,2026-12-12,George Mallory,g.mallory@example.com,Reminder despite payment,Rechnung,mittel,Payment reminder received despite a reported bank transfer.,"Dear George,
+thank you for letting us know. We'll check whether your payment for invoice 2026-109 has reached us and update you by [date]. A copy of the transfer confirmation would help us trace it. If the reminder was sent in error, please accept our apologies.
 Kind regards,
 Brightside Painting & Decorating"
-13,2026-12-13,Laura Fielding,l.fielding@example.net,Wrong colour,Reklamation,hoch,Clearly upset customer and a possible execution error.,"Dear Laura,
-we completely understand how disappointing it is if the colour in your kitchen isn't what you were expecting. We'll check the order documents and would like to look at the result together with you. Would [proposed date] suit you? We can then discuss the right way to resolve it.
+13,2026-12-13,Laura Fielding,l.fielding@example.net,Wrong colour,Reklamation,hoch,Very dissatisfied customer and a possible colour mix-up.,"Dear Laura,
+we understand how disappointing it must be if your kitchen doesn't look the way you expected. We'll check the colour recorded in your order against the paint that was used. We would also like to see the walls with you, for example on [proposed date]. Once we know what happened, we can discuss how to resolve it.
 Kind regards,
 Brightside Painting & Decorating"
-14,2026-12-14,Nathan Price,n.price@example.org,Office repaint,Angebot,mittel,Larger job with a fixed time frame in March.,"Dear Nathan,
-thank you for your enquiry about your new offices. We'd be happy to prepare a quote and will check whether we can do the work at weekends. When could we view the space, and do you already have a fixed moving date?
+14,2026-12-14,Nathan Price,n.price@example.org,Office repaint,Angebot,mittel,Sizeable office job tied to a move in March.,"Dear Nathan,
+thank you for your enquiry about your new offices. We'd be happy to prepare a quote for the 240 sq m of wall space and will check our availability for weekend work. When could we view the space? It would also help to know the date by which the painting must be finished.
 Kind regards,
 Brightside Painting & Decorating"
-15,2026-12-15,Hannah Brooks,h.brooks@example.com,URGENT: water damage,Notfall,hoch,Acute water damage and a sale on 19 December.,"Dear Hannah,
-we're very sorry to hear this. Please make sure the water is turned off, have the electrics checked before using them in the affected areas, and notify your insurer. Painting will only be possible once the ceiling and wall are dry, so you may need a drying company first. We'd like to call you to assess the situation, so please send us your phone number. [check availability before 19 December]
+15,2026-12-15,Hannah Brooks,h.brooks@example.com,URGENT: water damage,Notfall,hoch,"Acute water damage with a sale on Saturday, 19 December.","Dear Hannah,
+we're very sorry to hear about the burst pipe. Please make sure the water is off, keep clear of any electrics in the affected area until an electrician has checked them, and notify your insurer. The ceiling and wall will need to dry before they can be painted, so a drying company may be needed first. Please send us your phone number so we can call you to assess the situation. [check availability before 19 December]
 Kind regards,
 Brightside Painting & Decorating"
